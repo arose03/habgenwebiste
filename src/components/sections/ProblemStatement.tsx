@@ -1,115 +1,64 @@
-'use client';
-
-import AnimateIn from '@/components/ui/AnimateIn';
-import { ClipboardList, Brain, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function ProblemStatement() {
   return (
-    <section className="py-20 md:py-32 relative overflow-hidden" id="coverage">
-      {/* Subtle section background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.02) 0%, transparent 50%)',
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Eyebrow */}
-        <AnimateIn variant="fadeInUp">
-          <p className="text-[#00D4FF] text-xs tracking-[0.3em] uppercase mb-6 font-body">
-            The Problem
-          </p>
-        </AnimateIn>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 lg:gap-20 items-start">
-          {/* Left — Editorial text (60%) */}
-          <div className="lg:col-span-3">
-            <AnimateIn variant="slideInLeft">
-              <p className="text-2xl md:text-3xl lg:text-[2.5rem] lg:leading-[1.4] leading-relaxed font-light text-zinc-300 font-body">
-                Traditional insurers see buildings. We see{' '}
-                <span className="text-[#00D4FF] font-mono font-bold">
-                  $2.3M
-                </span>{' '}
-                in annual work orders,{' '}
-                <span className="text-[#00D4FF] font-mono font-bold">
-                  847
-                </span>{' '}
-                IoT sensor readings, and{' '}
-                <span className="text-[#00D4FF] font-mono font-bold">
-                  12
-                </span>{' '}
-                predictive risk factors that tell the real story.
-              </p>
-            </AnimateIn>
+    <section className="py-20 md:py-28 bg-white" id="coverage">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left — Photo */}
+          <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80&auto=format&fit=crop"
+              alt="Modern apartment building"
+              className="w-full h-full object-cover"
+            />
+            {/* Overlay card */}
+            <div className="absolute bottom-5 left-5 right-5 bg-white/90 backdrop-blur-sm rounded-xl p-5 shadow-lg">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-[11px] text-gray-400 uppercase tracking-wider font-medium">Annual Work Orders</p>
+                  <p className="text-2xl font-bold text-gray-900 mt-0.5">$2.3M</p>
+                </div>
+                <div className="h-10 w-px bg-gray-200" />
+                <div>
+                  <p className="text-[11px] text-gray-400 uppercase tracking-wider font-medium">IoT Readings</p>
+                  <p className="text-2xl font-bold text-gray-900 mt-0.5">847</p>
+                </div>
+                <div className="h-10 w-px bg-gray-200" />
+                <div>
+                  <p className="text-[11px] text-gray-400 uppercase tracking-wider font-medium">Risk Factors</p>
+                  <p className="text-2xl font-bold text-gray-900 mt-0.5">12</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Right — Cards (40%) */}
-          <div className="lg:col-span-2 space-y-5">
-            <AnimateIn variant="slideInRight" delay={0.1}>
-              <div className="rounded-2xl p-7 bg-gradient-to-br from-[#0c0c0c] to-[#080808] border border-[#1a1a1a] relative group">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-zinc-800/60 flex items-center justify-center">
-                    <ClipboardList className="w-5 h-5 text-zinc-500" />
-                  </div>
-                  <h3 className="text-[15px] font-semibold text-zinc-300" style={{ fontFamily: "'Syne', system-ui, sans-serif" }}>
-                    Traditional Underwriting
-                  </h3>
-                </div>
-                <ul className="space-y-2.5 text-sm text-zinc-500 leading-relaxed font-body">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-zinc-600" />
-                    Static spreadsheets &amp; annual reviews
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-zinc-600" />
-                    Reactive pricing models
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-zinc-600" />
-                    Limited property-level data
-                  </li>
-                </ul>
-              </div>
-            </AnimateIn>
+          {/* Right — Text */}
+          <div>
+            <p className="text-[13px] font-semibold text-blue-600 uppercase tracking-wider mb-3">
+              The Problem
+            </p>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight mb-5">
+              Traditional insurers see buildings. We see the data inside them.
+            </h2>
+            <p className="text-gray-500 text-[16px] leading-relaxed mb-8">
+              Legacy underwriting relies on static spreadsheets and annual reviews.
+              HABGEN ingests real-time work orders, IoT sensor data, and predictive
+              risk factors to underwrite with precision no one else can match.
+            </p>
 
-            {/* Arrow between cards */}
-            <AnimateIn variant="fadeIn" delay={0.2}>
-              <div className="flex justify-center py-1">
-                <ArrowRight className="w-4 h-4 text-[#00D4FF]/40 rotate-90" />
-              </div>
-            </AnimateIn>
-
-            <AnimateIn variant="slideInRight" delay={0.25}>
-              <div className="rounded-2xl p-7 bg-gradient-to-br from-[#0a1018] to-[#080c12] border border-[#00D4FF]/20 shadow-[0_0_40px_rgba(0,212,255,0.06)] relative overflow-hidden">
-                {/* Subtle inner glow */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-[#00D4FF]/[0.03] blur-3xl rounded-full pointer-events-none" />
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#00D4FF]/10 flex items-center justify-center">
-                      <Brain className="w-5 h-5 text-[#00D4FF]" />
-                    </div>
-                    <h3 className="text-[15px] font-semibold text-white" style={{ fontFamily: "'Syne', system-ui, sans-serif" }}>
-                      HABGEN Intelligence
-                    </h3>
-                  </div>
-                  <ul className="space-y-2.5 text-sm text-zinc-400 leading-relaxed font-body">
-                    <li className="flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-[#00D4FF]" />
-                      Real-time work order analytics
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-[#00D4FF]" />
-                      IoT sensor integration
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-[#00D4FF]" />
-                      Predictive risk scoring
-                    </li>
-                  </ul>
+            <div className="space-y-4">
+              {[
+                'Real-time work order analytics across every property',
+                'IoT sensors monitoring freeze risk, leaks, and humidity',
+                'Predictive scoring across 12+ risk dimensions',
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <ArrowRight className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <p className="text-[15px] text-gray-600">{item}</p>
                 </div>
-              </div>
-            </AnimateIn>
+              ))}
+            </div>
           </div>
         </div>
       </div>
