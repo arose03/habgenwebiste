@@ -20,7 +20,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 1.5 }}
           className="w-full h-full"
         >
           <ParticleField />
@@ -28,39 +28,53 @@ export default function Hero() {
       </div>
 
       {/* Mobile fallback gradient */}
-      <div className="absolute inset-0 md:hidden bg-gradient-to-b from-black via-[#050510] to-black" />
+      <div
+        className="absolute inset-0 md:hidden"
+        style={{
+          background: 'radial-gradient(ellipse at 50% 40%, #0a1628 0%, #050510 40%, #000 70%)',
+        }}
+      />
 
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black z-[1]" />
+      {/* Hero image overlay — adds depth with a faint glow */}
+      <div
+        className="absolute inset-0 z-[1] opacity-30 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, transparent 0%, rgba(0,20,40,0.4) 40%, rgba(0,0,0,0.9) 75%, #000 100%)',
+        }}
+      />
+
+      {/* Radial glow behind headline */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] z-[1] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(0,212,255,0.05) 0%, rgba(123,97,255,0.03) 30%, transparent 60%)',
+        }}
+      />
 
       {/* Gradient blobs */}
-      <GradientBlob
-        color="cyan"
-        size={500}
-        className="top-1/4 -left-40 z-[1]"
-        animation={1}
-      />
-      <GradientBlob
-        color="purple"
-        size={400}
-        className="bottom-1/4 -right-32 z-[1]"
-        animation={2}
-      />
+      <GradientBlob color="cyan" size={600} className="top-1/4 -left-60 z-[1]" animation={1} />
+      <GradientBlob color="purple" size={500} className="bottom-1/4 -right-40 z-[1]" animation={2} />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         {/* Eyebrow */}
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-xs tracking-[0.4em] uppercase text-[#00D4FF] mb-8 font-body"
+          className="mb-8"
         >
-          Next-Generation Insurance Infrastructure
-        </motion.p>
+          <span className="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-[#00D4FF]/20 bg-[#00D4FF]/[0.04]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse-dot" />
+            <span className="text-xs tracking-[0.3em] uppercase text-[#00D4FF]/90 font-body">
+              Next-Generation Insurance Infrastructure
+            </span>
+          </span>
+        </motion.div>
 
         {/* Headline */}
-        <h1 className="mb-8">
+        <h1 className="mb-10">
           {headlineLines.map((line, i) => (
             <div key={i} className="overflow-hidden">
               <motion.div
@@ -71,17 +85,18 @@ export default function Hero() {
                   duration: 0.8,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="text-[clamp(2.5rem,8vw,7rem)] font-bold leading-[0.95] tracking-tight font-display"
+                className="text-[clamp(2.5rem,8vw,6.5rem)] font-extrabold leading-[0.92] tracking-tight"
+                style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
               >
                 {line === 'Data & Intelligence' ? (
                   <>
-                    <span className="bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#00D4FF] via-[#4DA8FF] to-[#7B61FF] bg-clip-text text-transparent">
                       Data
                     </span>
-                    <span> &amp; Intelligence</span>
+                    <span className="text-white"> &amp; Intelligence</span>
                   </>
                 ) : (
-                  line
+                  <span className="text-white">{line}</span>
                 )}
               </motion.div>
             </div>
@@ -93,7 +108,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.8 }}
-          className="max-w-2xl mx-auto text-lg text-zinc-400 mb-12 leading-relaxed font-body font-light"
+          className="max-w-2xl mx-auto text-[17px] text-zinc-400 mb-14 leading-[1.7] font-body font-light"
         >
           HABGEN combines 25 years of habitational expertise with advanced
           analytics to deliver smarter property coverage, faster.
@@ -104,12 +119,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.8, duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-5"
         >
           <MagneticButton>
             <a
               href="#platform"
-              className="inline-flex bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-[#00D4FF] transition-colors duration-300"
+              className="inline-flex bg-white text-black px-9 py-4 rounded-full font-semibold text-[15px] hover:bg-[#00D4FF] hover:shadow-[0_0_30px_rgba(0,212,255,0.3)] transition-all duration-300"
             >
               Explore Platform
             </a>
@@ -117,9 +132,9 @@ export default function Hero() {
           <MagneticButton>
             <a
               href="#"
-              className="inline-flex items-center gap-2 border border-white/20 px-8 py-4 rounded-full text-white hover:border-white/40 transition-all duration-300"
+              className="inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.03] px-9 py-4 rounded-full text-white text-[15px] hover:border-white/30 hover:bg-white/[0.06] transition-all duration-300"
             >
-              <Play className="w-4 h-4" fill="currentColor" />
+              <Play className="w-3.5 h-3.5" fill="currentColor" />
               Watch Demo
             </a>
           </MagneticButton>
@@ -131,13 +146,16 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.5, duration: 0.6 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
       >
-        <span className="text-[10px] tracking-[0.3em] uppercase text-zinc-500">
+        <span className="text-[10px] tracking-[0.3em] uppercase text-zinc-600">
           Scroll
         </span>
-        <ChevronDown className="w-4 h-4 text-zinc-500 animate-bounce-subtle" />
+        <div className="w-[1px] h-8 bg-gradient-to-b from-zinc-600 to-transparent animate-bounce-subtle" />
       </motion.div>
+
+      {/* Bottom fade to next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent z-[2]" />
     </section>
   );
 }

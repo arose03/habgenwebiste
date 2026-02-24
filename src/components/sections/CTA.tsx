@@ -13,23 +13,36 @@ export default function CTA() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 70%)',
+              'radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 60%)',
+          }}
+        />
+        {/* Grid behind CTA for depth */}
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(26, 26, 26, 0.3) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(26, 26, 26, 0.3) 1px, transparent 1px)
+            `,
+            backgroundSize: '80px 80px',
           }}
         />
       </div>
       <GradientBlob color="cyan" size={500} className="top-10 left-1/4" animation={1} />
       <GradientBlob color="purple" size={400} className="bottom-10 right-1/4" animation={2} />
-      <GradientBlob color="cyan" size={350} className="top-1/2 right-10" animation={1} />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 text-center">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-12 text-center">
         <AnimateIn variant="fadeInUp">
-          <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-bold font-display tracking-tight leading-tight mb-6">
+          <h2
+            className="text-[clamp(2rem,5vw,3.5rem)] font-extrabold tracking-tight leading-tight mb-6"
+            style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+          >
             Ready to Transform Your<br className="hidden md:block" /> Property Coverage?
           </h2>
         </AnimateIn>
 
         <AnimateIn variant="fadeInUp" delay={0.15}>
-          <p className="text-zinc-400 text-lg mb-10 font-body font-light">
+          <p className="text-zinc-400 text-lg mb-12 font-body font-light leading-relaxed">
             Join the next generation of data-driven habitational insurance.
           </p>
         </AnimateIn>
@@ -38,7 +51,7 @@ export default function CTA() {
           <MagneticButton className="inline-block">
             <a
               href="#"
-              className="inline-flex bg-[#00D4FF] text-black px-10 py-5 rounded-full text-lg font-medium hover:scale-105 hover:shadow-[0_0_40px_rgba(0,212,255,0.3)] transition-all duration-300"
+              className="inline-flex bg-[#00D4FF] text-black px-10 py-5 rounded-full text-[17px] font-semibold hover:scale-[1.03] hover:shadow-[0_0_50px_rgba(0,212,255,0.3)] transition-all duration-300"
             >
               Start a Conversation
             </a>
@@ -46,11 +59,11 @@ export default function CTA() {
         </AnimateIn>
 
         <AnimateIn variant="fadeIn" delay={0.5}>
-          <p className="text-zinc-600 text-sm mt-8 font-body">
+          <p className="text-zinc-600 text-sm mt-10 font-body">
             or email us at{' '}
             <a
               href="mailto:hello@habgen.com"
-              className="text-zinc-500 hover:text-white transition-colors underline underline-offset-4"
+              className="text-zinc-400 hover:text-[#00D4FF] transition-colors underline underline-offset-4 decoration-zinc-700 hover:decoration-[#00D4FF]/40"
             >
               hello@habgen.com
             </a>
